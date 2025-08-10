@@ -1,0 +1,273 @@
+// ================================
+// 変数・カラーパレット
+// ================================
+$primary-color: #b54c3a; // メイン（温かみのある赤茶）
+$secondary-color: #f8d49d; // アクセント（クリーム色）
+$text-color: #333;
+$background-color: #f7f7f7;
+$font-family: 'Noto Sans JP', sans-serif;
+$breakpoint-sp: 768px;
+
+// ================================
+// リセット・ベース
+// ================================
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: $font-family;
+    background-color: $background-color;
+    color: $text-color;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+// ================================
+// ヘッダー・ナビ
+// ================================
+.site-header {
+    background-color: $primary-color;
+    color: white;
+    padding: 1rem 0;
+
+    .header-container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 1rem;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .site-logo {
+        font-size: 1.8rem;
+        font-weight: bold;
+    }
+
+    .menu-toggle {
+        display: none;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        flex-direction: column;
+        justify-content: center;
+        gap: 5px;
+        padding: 0;
+
+        span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+    }
+
+    nav.site-nav {
+        ul {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        a {
+            color: white;
+            font-weight: 500;
+            transition: color 0.3s;
+
+            &.active,
+            &:hover {
+                color: $secondary-color;
+            }
+        }
+    }
+
+    // スマホ用
+    @media (max-width: $breakpoint-sp) {
+        .header-container {
+            flex-direction: column;
+            align-items: flex-start;
+            position: relative;
+        }
+
+        .site-logo {
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-toggle {
+            display: flex;
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+
+        nav.site-nav {
+            display: none;
+            width: 100%;
+            background-color: $primary-color;
+            order: 2; // タイトルの下に表示
+
+            &.active {
+                display: block;
+            }
+
+            ul {
+                flex-direction: column;
+                padding: 0;
+                margin: 0;
+
+                li {
+                    border-top: 1px solid rgba(255, 255, 255, 0.2);
+                    padding: 0.75rem 1rem;
+
+                    a {
+                        display: block;
+                        font-size: 1.2rem;
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+// ================================
+// ヒーローセクション
+// ================================
+.hero {
+    background-image: url('../images/hero.jpg'); // 画像は差し替えてください
+    background-size: cover;
+    background-position: center;
+    padding: 5rem 1rem;
+    text-align: center;
+    color: white;
+
+    h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    p {
+        font-size: 1.2rem;
+        max-width: 700px;
+        margin: 0 auto;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    }
+}
+
+// ================================
+// セクション
+// ================================
+section {
+    padding: 3rem 1rem;
+
+    .section-title {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 2rem;
+        color: $primary-color;
+        text-align: center;
+    }
+
+    p {
+        max-width: 720px;
+        margin: 0 auto;
+        font-size: 1rem;
+        line-height: 1.7;
+    }
+}
+
+// ================================
+// メニュー一覧
+// ================================
+.menu {
+    .menu-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+
+    .menu-item {
+        background-color: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+        text-align: center;
+
+        img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        h3 {
+            color: $primary-color;
+            font-size: 1.2rem;
+            margin: 1rem 0 0.5rem;
+        }
+
+        p {
+            padding: 0 1rem 1rem;
+            font-size: 1rem;
+            color: darken($text-color, 20%);
+        }
+    }
+}
+
+// ================================
+// アクセス情報
+// ================================
+.access {
+    background-color: $secondary-color;
+    padding: 2rem 1rem;
+    border-radius: 8px;
+    margin: 3rem auto;
+
+    p {
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .map-container {
+        margin-top: 1rem;
+        border-radius: 8px;
+        overflow: hidden;
+
+        iframe {
+            width: 100%;
+            height: 300px;
+            border: none;
+            display: block;
+        }
+    }
+}
+
+// ================================
+// フッター
+// ================================
+.site-footer {
+    background-color: $primary-color;
+    color: white;
+    text-align: center;
+    padding: 1rem 0;
+    font-size: 0.9rem;
+}

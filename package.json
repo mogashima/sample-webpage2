@@ -1,0 +1,23 @@
+{
+  "name": "sample-webpage2",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "sass": "sass scss/main.scss css/main.css --style expanded",
+    "sass:watch": "sass --watch scss/main.scss css/main.css --style expanded"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mogashima/sample-webpage2.git"
+  },
+  "author": "Mineshima",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/mogashima/sample-webpage2/issues"
+  },
+  "homepage": "https://github.com/mogashima/sample-webpage2#readme",
+  "devDependencies": {
+    "sass": "^1.90.0"
+  }
+}
